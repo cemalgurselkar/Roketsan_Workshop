@@ -1,0 +1,28 @@
+import os
+from dotenv import load_dotenv
+from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_community.vectorstores import FAISS
+from mil_std_document import MIL_STD_DOCUMENT
+
+load_dotenv()
+
+document = Document(
+    page_content=MIL_STD_DOCUMENT,
+    metadata={"source": "mil_std_document.py", "type": "technical_document"}
+)
+
+text_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=600,
+    chunk_overlap=100
+)
+
+chunks = text_splitter.split_documents([document])
+
+embed_model = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
+
+vector_store = FAISS.from_documents(documents=chunks, embedding=embed_model)
+
+vector_store.save_local("faiss_index")
+print("Vector DB başarıyla oluşturuldu ve kaydedildi!")

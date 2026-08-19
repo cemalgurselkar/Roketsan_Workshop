@@ -1,0 +1,9 @@
+langchain
+langchain-google-genai
+python-dotenv
+
+langchain-community
+langchain-text-splitter
+faiss-cpu
+
+langgraph
